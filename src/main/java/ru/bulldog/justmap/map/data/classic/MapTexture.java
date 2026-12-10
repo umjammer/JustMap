@@ -15,7 +15,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import javax.imageio.ImageIO;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 
 import net.minecraft.client.Minecraft;
 
@@ -59,11 +59,11 @@ public class MapTexture {
 	}
 
 	public GpuTextureView getTextureView() {
-		return this.texture != null ? this.texture.getTextureView() : null;
+		return this.texture != null ? this.texture.textureView() : null;
 	}
 
 	public GpuSampler getSampler() {
-		return this.texture != null ? this.texture.getSampler() : null;
+		return this.texture != null ? this.texture.sampler() : null;
 	}
 
 	/**

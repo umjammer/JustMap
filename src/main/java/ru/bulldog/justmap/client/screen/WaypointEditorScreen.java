@@ -187,8 +187,11 @@ public class WaypointEditorScreen extends AbstractJustMapScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(context, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
+		super.extractRenderState(context);
 		String dimensionName = info == null ? lang("unknown").getString() : I18n.get(info.getFirst());
 		context.centeredText(font, dimensionName, center, 15, Colors.WHITE);
 	}

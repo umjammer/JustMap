@@ -1,8 +1,8 @@
 package ru.bulldog.justmap.util.render;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
  * the last corner.
  */
 public record GuiQuad(
-	RenderPipeline pipeline,
+	GuiPipeline pipeline,
 	TextureSetup textureSetup,
 	Matrix3x2fc pose,
 	float x0, float y0,
@@ -33,7 +33,7 @@ public record GuiQuad(
 ) implements GuiElementRenderState {
 
 	public GuiQuad(
-		RenderPipeline pipeline,
+		GuiPipeline pipeline,
 		TextureSetup textureSetup,
 		Matrix3x2fc pose,
 		float x0, float y0,

@@ -54,16 +54,16 @@ public class JustMapClient implements ClientModInitializer {
 		});
 		ClientChunkEvents.CHUNK_LOAD.register(MapDataProvider.getManager()::onChunkLoad);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS,
-				Identifier.fromNamespaceAndPath(JustMap.MODID, "minimap"), (context, delta) -> {
+				Identifier.fromNamespaceAndPath(JustMap.MODID, "minimap"), context -> {
 			if (!minecraft.options.reducedDebugInfo().get()) {
 				JustMapClient.minimap.getRenderer().renderMap(context);
 				AdvancedInfo.getInstance().draw(context);
 			}
 		});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS,
-				Identifier.fromNamespaceAndPath(JustMap.MODID, "waypoints"), (context, delta) ->
+				Identifier.fromNamespaceAndPath(JustMap.MODID, "waypoints"), context ->
 			WaypointRenderer.renderHUD(context,
-					delta.getGameTimeDeltaPartialTick(false),
+					context.deltaTracker().getGameTimeDeltaPartialTick(false),
 					minecraft.options.fov().get())
 		);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {

@@ -71,15 +71,18 @@ public class WorldnameScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		this.extractTransparentBackground(context);
 		context.centeredText(font, LangUtil.getString("gui", "worldname_title"), center, y + 25, Colors.WHITE);
 		for (GuiEventListener child : children()) {
 			if (child instanceof Renderable) {
-				((Renderable) child).extractRenderState(context, mouseX, mouseY, delta);
+				((Renderable) child).extractRenderState(context);
 			}
 		}
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 	}
 
 	@Override

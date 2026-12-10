@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import com.mojang.blaze3d.systems.RenderSystem;
 import ru.bulldog.justmap.util.colors.Colors;
@@ -32,11 +33,14 @@ public class DropDownListWidget extends AbstractContainerEventHandler implements
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		if (!visible) return;
 		this.renderBackground(context);
 		for (ListElementWidget element : children) {
-			element.extractRenderState(context, mouseX, mouseY, delta);
+			element.extractRenderState(context);
 		}
 	}
 
@@ -99,7 +103,7 @@ public class DropDownListWidget extends AbstractContainerEventHandler implements
 	}
 
 	@Override
-	public NarrationPriority narrationPriority() {
+	public NarrationPriority narrationPriority(NarrationTrigger trigger) {
 		// FIXME: correct?
 		return NarrationPriority.NONE;
 	}

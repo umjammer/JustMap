@@ -32,7 +32,8 @@ public class MapPositionScreen extends Screen {
 		this.addRenderableWidget(Button.builder(MutableComponent.create(LangUtil.getText("gui", "save")), button -> this.onSave()).bounds(posX - 125, posY, 80, 20).build());
 		this.addRenderableWidget(Button.builder(MutableComponent.create(LangUtil.getText("gui", "reset")), button -> this.onReset()).bounds(posX - 40, posY, 80, 20).build());
 		this.addRenderableWidget(Button.builder(MutableComponent.create(LangUtil.getText("gui", "cancel")), button -> this.onClose()).bounds(posX + 45, posY, 80, 20).build());
-		this.mapHolder = this.addRenderableOnly(new MinimapWidget(this, JustMapClient.getMiniMap()));
+		// 26.4 dropped Screen#addRenderableOnly; the widget is drawn explicitly in extractRenderState
+		this.mapHolder = (new MinimapWidget(this, JustMapClient.getMiniMap()));
 	}
 
 	private void onReset() {
@@ -49,10 +50,13 @@ public class MapPositionScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		context.fill(0, 0, width, height, 0x66000000);
-		this.mapHolder.extractRenderState(context, mouseX, mouseY, delta);
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		this.mapHolder.extractRenderState(context);
+		super.extractRenderState(context);
 	}
 
 	@Override

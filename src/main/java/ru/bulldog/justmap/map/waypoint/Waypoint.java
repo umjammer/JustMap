@@ -3,7 +3,7 @@ package ru.bulldog.justmap.map.waypoint;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
@@ -240,7 +240,7 @@ public class Waypoint {
 		private Identifier getColoredTexture() {
 			if (colorId == null) {
 				colorId = Identifier.fromNamespaceAndPath(JustMap.MODID, String.format("wp_icon_%d", this.color));
-				textureManager.register(colorId, new DynamicTexture(null, this.image));
+				new DynamicTexture(null, this.image).register(colorId);
 			}
 			return colorId;
 		}

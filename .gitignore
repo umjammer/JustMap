@@ -29,5 +29,5 @@ run/
 *.launch
 remappedSrc/
 libs/*.jar
-MISSION.md
+SESSION.md
 tmp/

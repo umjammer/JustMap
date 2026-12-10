@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -79,9 +79,8 @@ public class EntityHeadIconImage extends Image {
 	private Identifier outlineId() {
 		if (outlineId == null) {
 			NativeImage outline = ImageUtil.generateOutline(image, width, height, color);
-			DynamicTexture outTexture = new DynamicTexture(null, outline);
 			this.outlineId = Identifier.fromNamespaceAndPath(this.id.getNamespace(), "%s_outline".formatted(this.id.getPath()));
-			textureManager.register(outlineId, outTexture);
+			new DynamicTexture(null, outline).register(outlineId);
 		}
 		return this.outlineId;
 	}
@@ -117,7 +116,7 @@ public class EntityHeadIconImage extends Image {
 	private static EntityHeadIconImage registerIcon(Entity entity, Identifier entityId, File image) {
 		NativeImage iconImage = ImageUtil.loadImage(image, 32, 32);
 		Identifier textureId = Identifier.fromNamespaceAndPath("icon_%s".formatted(entityId.getNamespace()), entityId.getPath());
-		textureManager.register(textureId, new DynamicTexture(null, iconImage));
+		new DynamicTexture(null, iconImage).register(textureId);
 		EntityHeadIconImage icon = new EntityHeadIconImage(entityId, textureId, iconImage);
 		return registerIcon(entity, entityId, icon);
 	}

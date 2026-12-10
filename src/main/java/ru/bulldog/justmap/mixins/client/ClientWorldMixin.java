@@ -24,10 +24,8 @@ public abstract class ClientWorldMixin extends Level {
 							   RegistryAccess registryManager,
 							   Holder<DimensionType> dimensionEntry,
 							   boolean isClient,
-							   boolean debugWorld,
-							   long seed,
 							   int maxChainedNeighborUpdates) {
-		super(properties, registryRef, registryManager, dimensionEntry, isClient, debugWorld, seed, maxChainedNeighborUpdates);
+		super(properties, registryRef, registryManager, dimensionEntry, isClient, maxChainedNeighborUpdates);
 	}
 
 	@Inject(method = "setBlock", at = @At("TAIL"))

@@ -51,12 +51,15 @@ public abstract class AbstractJustMapScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		this.renderBackground(context);
 		this.renderForeground(context);
 		for (GuiEventListener e : children()) {
 			if (e instanceof Renderable) {
-				((Renderable) e).extractRenderState(context, mouseX, mouseY, delta);
+				((Renderable) e).extractRenderState(context);
 			}
 		}
 	}

@@ -9,7 +9,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -111,14 +111,14 @@ public class MapSkin extends Image {
 		String pattern = "skin_%d_%dx%d_%d";
 		if (Minimap.isRound()) pattern += "_round";
 		this.textureId = Identifier.fromNamespaceAndPath(JustMap.MODID, String.format(pattern, this.id, w, h, border));
-		if (textureManager.getTexture(textureId) == null) {
+		if (!DynamicTexture.isRegistered(textureId)) {
 			NativeImage pavedImage;
 			if (Minimap.isRound()) {
 				pavedImage = ImageUtil.createRoundSkin(image, w, h, border);
 			} else {
 				pavedImage = ImageUtil.createSquareSkin(image, w, h, border);
 			}
-			textureManager.register(textureId, new DynamicTexture(null, pavedImage));
+			new DynamicTexture(null, pavedImage).register(textureId);
 		}
 	}
 

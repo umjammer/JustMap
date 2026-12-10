@@ -71,7 +71,10 @@ public class WaypointsListScreen extends AbstractJustMapScreen {
 			}
 		}
 
-		public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+		public void extractRenderState(GuiGraphicsExtractor context) {
+			int mouseX = context.mouseX();
+			int mouseY = context.mouseY();
+			float delta = context.partialTicks();
 			Font font = minecraft.font;
 
 			boolean hover = isMouseOver(mouseX, mouseY);
@@ -95,10 +98,10 @@ public class WaypointsListScreen extends AbstractJustMapScreen {
 			RenderUtil.drawRightAlignedString(context, waypoint.pos.toShortString(), posX, stringY, Colors.WHITE);
 
 			if (GameRulesUtil.allowTeleportation()) {
-				this.tpButton.extractRenderState(context, mouseX, mouseY, delta);
+				this.tpButton.extractRenderState(context);
 			}
-			this.editButton.extractRenderState(context, mouseX, mouseY, delta);
-			this.deleteButton.extractRenderState(context, mouseX, mouseY, delta);
+			this.editButton.extractRenderState(context);
+			this.deleteButton.extractRenderState(context);
 		}
 
 		@Override
@@ -237,10 +240,13 @@ public class WaypointsListScreen extends AbstractJustMapScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(context, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
+		super.extractRenderState(context);
 
-		this.entries.forEach(e -> e.extractRenderState(context, mouseX, mouseY, delta));
+		this.entries.forEach(e -> e.extractRenderState(context));
 
 		String screenTitle = this.currentWorld.getName();
 		if (screenTitle == null) {

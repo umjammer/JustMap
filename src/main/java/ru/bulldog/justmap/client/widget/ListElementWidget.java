@@ -25,7 +25,10 @@ public class ListElementWidget implements Renderable, GuiEventListener {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		if (isMouseOver(mouseX, mouseY)) {
 			context.fill(x, y, x + width, y + height, 0x33FFFFFF);
 		}

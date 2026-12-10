@@ -43,9 +43,12 @@ public class TitledButtonWidget<W extends AbstractWidget> extends AbstractWidget
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		context.text(font, title.text(), getX(), getY(), 0xFFFFFFFF);
-		widget.extractWidgetRenderState(context, mouseX, mouseY, delta);
+		widget.extractRenderState(context);
 	}
 
 	@Override
@@ -104,8 +107,8 @@ public class TitledButtonWidget<W extends AbstractWidget> extends AbstractWidget
 	}
 
 	@Override
-	public boolean isHoveredOrFocused() {
-		return this.widget.isHoveredOrFocused();
+	public boolean isHighlighted() {
+		return this.widget.isHighlighted();
 	}
 
 	@Override

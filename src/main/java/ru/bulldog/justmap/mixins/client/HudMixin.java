@@ -3,11 +3,10 @@ package ru.bulldog.justmap.mixins.client;
 import java.util.Collection;
 
 import com.google.common.collect.Ordering;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -48,7 +47,7 @@ abstract class HudMixin {
 	private Minecraft minecraft;
 
 	@Inject(at = @At("HEAD"), method = "extractEffects", cancellable = true)
-	protected void renderStatusEffects(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
+	protected void renderStatusEffects(GuiGraphicsExtractor context, CallbackInfo ci) {
 		if (ClientSettings.moveEffects) {
 			int posX = context.guiWidth();
 			int posY = ClientSettings.positionOffset;
@@ -98,18 +97,18 @@ abstract class HudMixin {
 			int effectDuration = statusEffectInstance.getDuration();
 			float alpha = 1.0F;
 			if (statusEffectInstance.isAmbient()) {
-				context.blitSprite(RenderPipelines.GUI_TEXTURED, EFFECT_BACKGROUND_AMBIENT_SPRITE, x, y, size, size);
+				context.blitSprite(GuiPipeline.TEXTURED, EFFECT_BACKGROUND_AMBIENT_SPRITE, x, y, size, size);
 			} else {
-				context.blitSprite(RenderPipelines.GUI_TEXTURED, EFFECT_BACKGROUND_SPRITE, x, y, size, size);
+				context.blitSprite(GuiPipeline.TEXTURED, EFFECT_BACKGROUND_SPRITE, x, y, size, size);
 				if (effectDuration <= 200) {
 					int m = 10 - effectDuration / 20;
-					alpha = Mth.clamp(effectDuration / 10F / 5F * 0.5F, 0F, 0.5F)
-							+ Mth.cos((float) (effectDuration * Math.PI) / 5F) * Mth.clamp(m / 10F * 0.25F, 0.0F, 0.25F);
-					alpha = Mth.clamp(alpha, 0.0F, 1.0F);
+					alpha = Math.clamp(effectDuration / 10F / 5F * 0.5F, 0F, 0.5F)
+							+ Mth.cos((float) (effectDuration * Math.PI) / 5F) * Math.clamp(m / 10F * 0.25F, 0.0F, 0.25F);
+					alpha = Math.clamp(alpha, 0.0F, 1.0F);
 				}
 			}
 
-			context.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(statusEffect),
+			context.blitSprite(GuiPipeline.TEXTURED, Hud.getMobEffectSprite(statusEffect),
 					x + 3, y + 3, 18, 18, ARGB.white(alpha));
 
 			if (ClientSettings.showEffectTimers) {

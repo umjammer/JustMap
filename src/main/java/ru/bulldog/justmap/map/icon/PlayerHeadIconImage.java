@@ -5,16 +5,13 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.NativeImage;
-import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.util.Base64;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.Identifier;
@@ -33,7 +30,6 @@ public class PlayerHeadIconImage {
 	public final int delay = 5000;
 	public boolean success = false;
 
-	private SimpleTexture playerSkin;
 	private Identifier skinId;
 
 	public void draw(GuiGraphicsExtractor context, double x, double y) {
@@ -76,41 +72,23 @@ public class PlayerHeadIconImage {
 	public void getPlayerSkin(MapPlayer player) {
 		this.lastCheck = System.currentTimeMillis();
 
+		// 26.4: textures are plain TextureHandles looked up (and lazily loaded) by id in the
+		// TextureManager, so only the id has to be kept; there is no SimpleTexture to own.
 		Identifier defaultSkin = DefaultPlayerSkin.get(player.getUUID()).body().texturePath();
-		if (!player.getSkin().body().texturePath().equals(defaultSkin)) {
-			SimpleTexture skinTexture = loadSkinTexture(player.getSkin().body().texturePath(), player.getName().getString(), player.getUUID());
-			if (skinTexture != this.playerSkin) {
-				if (this.playerSkin != null) {
-					this.playerSkin.close();
-				}
-				this.playerSkin = skinTexture;
-				this.skinId = player.getSkin().body().texturePath();
-
-				try {
-					this.playerSkin.loadContents(Minecraft.getInstance().getResourceManager());
-				} catch (IOException ex) {
-					JustMap.LOGGER.warning(ex.getLocalizedMessage());
-				}
-				this.success = true;
-			}
-		} else if (this.playerSkin == null) {
-			this.playerSkin = new SimpleTexture(defaultSkin);
+		Identifier skin = player.getSkin().body().texturePath();
+		if (!skin.equals(defaultSkin)) {
+			loadSkinTexture(skin, player.getName().getString(), player.getUUID());
+			this.skinId = skin;
+			this.success = true;
+		} else if (this.skinId == null) {
 			this.skinId = defaultSkin;
 			this.success = false;
-
-			try {
-				this.playerSkin.loadContents(Minecraft.getInstance().getResourceManager());
-			} catch (IOException ex) {
-				JustMap.LOGGER.warning(ex.getLocalizedMessage());
-			}
 		}
 	}
 
-	private SimpleTexture loadSkinTexture(Identifier id, String playerName, UUID playerUUID) {
+	private void loadSkinTexture(Identifier id, String playerName, UUID playerUUID) {
 		TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-		SimpleTexture resourceTexture = new SimpleTexture(DefaultPlayerSkin.get(playerUUID).body().texturePath());
-		AbstractTexture abstractTexture = textureManager.getTexture(id);
-		if (abstractTexture == null) {
+		if (textureManager.getTexture(id) == null) {
 			Identifier textureId = Identifier.fromNamespaceAndPath(MODID, "textures/skins/" + playerUUID);
 			try {
 				Gson gson = new GsonBuilder().create();
@@ -124,16 +102,12 @@ public class PlayerHeadIconImage {
 				String url2 = ((JsonObject) ((JsonObject) map2.get("textures")).get("SKIN")).get("url").getAsString();
 				try (InputStream stream = URI.create(url2).toURL().openStream()) {
 					NativeImage image = NativeImage.read(stream);
-					DynamicTexture texture = new DynamicTexture(null, image);
-					Minecraft.getInstance().execute(() -> {
-						textureManager.register(textureId, texture);
-					});
-					resourceTexture = new SimpleTexture(DefaultPlayerSkin.get(playerUUID).body().texturePath());
+					// GPU textures must be created on the render thread
+					Minecraft.getInstance().execute(() -> new DynamicTexture(null, image).register(textureId));
 				}
 			} catch (Exception e) {
 JustMap.LOGGER.error(e.getMessage(), e);
 			}
 		}
-		return resourceTexture;
 	}
 }

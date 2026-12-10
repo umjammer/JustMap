@@ -3,7 +3,7 @@ package ru.bulldog.justmap.map;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.serialization.Codec;
 
 import net.fabricmc.api.EnvType;
@@ -45,7 +45,7 @@ public class MapGameRules {
 			new GameRule<>(
 				GameRuleCategory.MISC,
 				GameRuleType.BOOL,
-				BoolArgumentType.bool(),
+				BooleanArgument.INSTANCE,
 				GameRuleTypeVisitor::visitBoolean,
 				Codec.BOOL,
 				value -> value ? 1 : 0,

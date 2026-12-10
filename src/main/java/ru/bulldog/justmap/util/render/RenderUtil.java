@@ -6,8 +6,8 @@ import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -141,13 +141,13 @@ public class RenderUtil {
 							float x2, float y2, float x3, float y3, int color) {
 
 		context.guiRenderState.addGuiElement(new GuiQuad(
-				RenderPipelines.GUI, TextureSetup.noTexture(), new Matrix3x2f(context.pose()),
+				GuiPipeline.DEFAULT, TextureSetup.noTexture(), new Matrix3x2f(context.pose()),
 				x0, y0, x1, y1, x2, y2, x3, y3, color, context.scissorStack.peek()));
 	}
 
 	// -- textures ----------------------------------------------------------------------
 
-	private static AbstractTexture texture(Identifier id) {
+	private static TextureHandle texture(Identifier id) {
 		return Minecraft.getInstance().getTextureManager().getTexture(id);
 	}
 
@@ -170,7 +170,7 @@ public class RenderUtil {
 		float y1 = (float) (y + h);
 
 		context.guiRenderState.addGuiElement(new GuiTexturedQuad(
-				RenderPipelines.GUI_TEXTURED, TextureSetup.singleTexture(view, sampler), new Matrix3x2f(context.pose()),
+				GuiPipeline.TEXTURED, TextureSetup.singleTexture(view, sampler), new Matrix3x2f(context.pose()),
 				x0, y0, minU, minV,
 				x0, y1, minU, maxV,
 				x1, y1, maxU, maxV,
@@ -189,9 +189,9 @@ public class RenderUtil {
 								   double x, double y, double w, double h,
 								   float minU, float minV, float maxU, float maxV, int tint) {
 
-		AbstractTexture texture = texture(id);
+		TextureHandle texture = texture(id);
 		if (texture == null) return;
-		texturedQuad(context, texture.getTextureView(), texture.getSampler(), x, y, w, h, minU, minV, maxU, maxV, tint);
+		texturedQuad(context, texture.textureView(), texture.sampler(), x, y, w, h, minU, minV, maxU, maxV, tint);
 	}
 
 	public static void drawTexture(GuiGraphicsExtractor context, Identifier id, double x, double y, double w, double h) {
@@ -221,11 +221,11 @@ public class RenderUtil {
 			renderData.calculate(x, y, w, h);
 		}
 
-		AbstractTexture texture = texture(skin.getId());
+		TextureHandle texture = texture(skin.getId());
 		if (texture == null) return;
 
-		GpuTextureView view = texture.getTextureView();
-		GpuSampler sampler = texture.getSampler();
+		GpuTextureView view = texture.textureView();
+		GpuSampler sampler = texture.sampler();
 
 		float sMinU = 0.0F;
 		float sMaxU = 1.0F;

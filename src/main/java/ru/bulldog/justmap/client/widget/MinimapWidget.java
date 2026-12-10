@@ -55,7 +55,10 @@ public class MinimapWidget implements GuiEventListener, Renderable {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		int color = 0xDD00AA00;
 		if (Minimap.isRound()) {
 			double centerX = x + border + bgW / 2;

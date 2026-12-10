@@ -2,7 +2,7 @@ package ru.bulldog.justmap.map.minimap.skin;
 
 import java.io.File;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import ru.bulldog.justmap.util.render.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
@@ -55,7 +55,7 @@ public final class SkinLoader extends JsonFactory {
 			File imageFile = new File(folder, imageName);
 			NativeImage skinImage = ImageUtil.loadImage(imageFile, width, height);
 			Identifier textureId = Identifier.fromNamespaceAndPath(JustMap.MODID, imageName);
-			textureManager.register(textureId, new DynamicTexture(null, skinImage));
+			new DynamicTexture(null, skinImage).register(textureId);
 			switch (shape) {
 				case ROUND:
 					MapSkin.addRoundSkin(name, textureId, skinImage, width, height, border);

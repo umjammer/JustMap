@@ -88,7 +88,7 @@ public class FloatSliderEntry extends TooltipListEntry<Float> {
 
 	@Deprecated
 	public void setValue(double value) {
-		sliderWidget.setValue((Mth.clamp(value, minimum, maximum) - minimum) / (double) Math.abs(maximum - minimum));
+		sliderWidget.setValue((Math.clamp(value, minimum, maximum) - minimum) / (double) Math.abs(maximum - minimum));
 		this.value.set(Math.min(Math.max(value, minimum), maximum));
 		sliderWidget.updateMessage();
 	}
@@ -119,8 +119,8 @@ public class FloatSliderEntry extends TooltipListEntry<Float> {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isSelected, float delta) {
-		super.extractRenderState(context, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isSelected, delta);
+	public void extractRenderState(GuiGraphicsExtractor context, int index, int y, int x, int entryWidth, int entryHeight, boolean isSelected) {
+		super.extractRenderState(context, index, y, x, entryWidth, entryHeight, isSelected);
 		Window window = Minecraft.getInstance().getWindow();
 		this.resetButton.active = isEditable() && getDefaultValue().isPresent() && defaultValue.get() != value.get();
 		this.resetButton.setY(y);
@@ -137,8 +137,8 @@ public class FloatSliderEntry extends TooltipListEntry<Float> {
 			this.sliderWidget.setX(x + entryWidth - 150);
 		}
 		this.sliderWidget.setWidth(150 - resetButton.getWidth() - 2);
-		resetButton.extractRenderState(context, mouseX, mouseY, delta);
-		sliderWidget.extractRenderState(context, mouseX, mouseY, delta);
+		resetButton.extractRenderState(context);
+		sliderWidget.extractRenderState(context);
 	}
 
 	@Override

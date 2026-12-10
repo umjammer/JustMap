@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -65,7 +65,7 @@ public class WaypointRenderer {
 		LevelRenderEvents.COLLECT_SUBMITS.register(WaypointRenderer::collectWaypoints);
 	}
 
-	private static void collectWaypoints(LevelRenderContext context) {
+	private static void collectWaypoints(LevelSubmitContext context) {
 		if (minecraft.player == null) return;
 		if (!ClientSettings.showWaypoints || !ClientSettings.waypointsWorldRender) return;
 
